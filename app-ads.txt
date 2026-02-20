@@ -1,0 +1,15 @@
+# app-ads.txt for Bestie Quiz
+# Please replace the publisher ID below with your actual Google AdMob publisher ID
+
+# Google AdMob
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+
+# Instructions:
+# 1. Replace 'pub-0000000000000000' with your actual AdMob publisher ID
+# 2. You can find your publisher ID in your AdMob account settings
+# 3. Keep the format: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# 4. The relationship should be DIRECT if you're directly selling ad inventory
+# 5. The certification authority ID (f08c47fec0942fa0) is Google's TAG ID
+
+# Additional ad networks can be added below in the same format
+# network.com, publisher-id, RELATIONSHIP, certification-authority-id

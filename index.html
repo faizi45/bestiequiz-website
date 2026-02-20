@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bestie Quiz - The ultimate Best Friend Quiz Game! Create your own quiz, share with friends, and discover who knows you best. Fun BFF Test & Friendship Challenge!">
+    <meta name="keywords" content="bestie quiz, best friend quiz, friendship test, BFF quiz, how well do you know me, friendship game, couple quiz">
+    <title>Bestie Quiz - Best Friend Quiz & BFF Test Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        /* Friendship Levels */
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .level-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .level-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .level-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Perfect For */
+        .perfect-for {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .audience-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: transform 0.3s;
+        }
+
+        .audience-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Why Love It */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .benefit::before {
+            content: "✔️";
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        /* Sample Questions */
+        .questions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Bestie Quiz</div>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+                <a href="child-safety-policy.html">Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Bestie Quiz</h1>
+            <p class="hero-subtitle">Do you really know your best friend? 🤔<br>Or do your friends truly know YOU? 😍</p>
+            <p>The ultimate Best Friend Quiz Game and most exciting Friendship Test App where you can create your own quiz, share it with friends, and discover who knows you best!</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Download on Play Store</a>
+                <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">💡 How Bestie Quiz Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Quiz</h3>
+                    <p>Create your own personalized quiz about yourself with fun and interesting questions</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Add Questions</h3>
+                    <p>Add fun, interesting, and tricky questions about your life, likes, and personality</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Share with Friends</h3>
+                    <p>Share your quiz link with friends through social media or messaging apps</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Friends Answer</h3>
+                    <p>Your friends answer your questions and test how well they know you</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Get Results</h3>
+                    <p>Get instant score results and discover your friendship level!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🎯 Friendship Levels</h2>
+            <p class="section-subtitle">After completing the quiz, the app calculates the score and shows your friendship status:</p>
+            <div class="levels">
+                <div class="level-card">
+                    <div class="level-emoji">💖</div>
+                    <div class="level-name">Best Friends Forever</div>
+                </div>
+                <div class="level-card">
+                    <div class="level-emoji">✨</div>
+                    <div class="level-name">True Bestie</div>
+                </div>
+                <div class="level-card">
+                    <div class="level-emoji">😎</div>
+                    <div class="level-name">Good Friends</div>
+                </div>
+                <div class="level-card">
+                    <div class="level-emoji">🤝</div>
+                    <div class="level-name">Buddies</div>
+                </div>
+                <div class="level-card">
+                    <div class="level-emoji">🙂</div>
+                    <div class="level-name">Just Friends</div>
+                </div>
+                <div class="level-card">
+                    <div class="level-emoji">👀</div>
+                    <div class="level-name">Needs to Know You Better</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">🔥 Key Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">📝</div>
+                    <h3>Create Your Own Quiz</h3>
+                    <p>Make a fully customized "How Well Do You Know Me" Quiz. Add personal questions about your likes, dislikes, dreams, favorites, memories, and secrets.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Pre-Built Quizzes</h3>
+                    <p>Don't want to create your own? No problem! Play from our exciting pre-populated quizzes designed for friends, couples, classmates, and besties.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Instant Score & Results</h3>
+                    <p>The app automatically calculates the score and tells you the friendship level instantly.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Easy Sharing</h3>
+                    <p>Share your quiz with friends through social media, messaging apps, or direct link.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Fun & Addictive Gameplay</h3>
+                    <p>Simple interface, smooth experience, and super fun design make it perfect for teens and friend groups.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Compete & Compare</h3>
+                    <p>See who gets the highest score! Find out who really pays attention to you and challenge your friend circle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💕 Perfect For</h2>
+            <div class="perfect-for">
+                <div class="audience-card">Best Friends (BFF)</div>
+                <div class="audience-card">School Friends</div>
+                <div class="audience-card">College Friends</div>
+                <div class="audience-card">Boyfriend & Girlfriend</div>
+                <div class="audience-card">Crush</div>
+                <div class="audience-card">Couples</div>
+                <div class="audience-card">Siblings</div>
+                <div class="audience-card">Friend Groups</div>
+                <div class="audience-card">Party Games</div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.2em; color: #666;">
+                Whether you want to test your bestie, challenge your crush, or play a couple quiz with your partner — Bestie Quiz makes every moment fun!
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🎉 Why You'll Love Bestie Quiz</h2>
+            <div class="benefits">
+                <div class="benefit">Trending Best Friend Quiz Game</div>
+                <div class="benefit">Fun & Viral "How Well Do You Know Me" Challenge</div>
+                <div class="benefit">Great for Instagram & Social Sharing</div>
+                <div class="benefit">Perfect Friendship Test App</div>
+                <div class="benefit">Easy to Use</div>
+                <div class="benefit">Fast Score Calculation</div>
+                <div class="benefit">Fun Friendship Levels</div>
+                <div class="benefit">Designed for Teens & Young Adults</div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.3em; font-weight: 600; color: #667eea;">
+                This is not just a quiz app — it's a fun friendship experience!
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🧠 Sample Quiz Questions</h2>
+            <p class="section-subtitle">Create unlimited fun questions and make your Bestie Quiz unique!</p>
+            <div class="questions">
+                <div class="question">What is my favorite food?</div>
+                <div class="question">Who is my favorite celebrity?</div>
+                <div class="question">What is my biggest fear?</div>
+                <div class="question">What is my dream destination?</div>
+                <div class="question">What makes me happy?</div>
+                <div class="question">When is my birthday?</div>
+                <div class="question">What is my favorite movie?</div>
+                <div class="question">What is my hobby?</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">📱 Simple, Safe & Fun</h2>
+            <div class="benefits">
+                <div class="benefit">Lightweight app</div>
+                <div class="benefit">Easy to navigate</div>
+                <div class="benefit">Safe sharing system</div>
+                <div class="benefit">Smooth performance</div>
+                <div class="benefit">Designed for entertainment</div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.2em; color: #666;">
+                Bestie Quiz is built for pure fun and good vibes!
+            </p>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>🚀 Start the Ultimate Friendship Test Today!</h2>
+            <p>Are you ready to find out who your real best friend is?<br>Download Bestie Quiz – Best Friend Quiz & BFF Test Game now and start playing the most exciting friendship challenge!</p>
+            <p style="font-size: 1.5em; font-weight: 600; margin-bottom: 40px;">Create. Share. Play. Discover. 💕</p>
+            <a href="#" class="btn btn-primary">Download Now</a>
+            <p style="margin-top: 40px; font-size: 1.3em;">Let the fun begin! 🎉</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="child-safety-policy.html">Child Safety Policy</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p>&copy; 2026 Bestie Quiz. All rights reserved.</p>
+            <p>Committed to safe and fun friendship experiences.</p>
+        </div>
+    </footer>
+</body>
+</html>
